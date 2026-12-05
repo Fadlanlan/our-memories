@@ -2031,7 +2031,6 @@ body.memory-modal-active {
 ========================================= */
 
 .music-player {
-    .music-player {
     position: fixed;
     top: 20px;
     right: 20px;
@@ -2054,7 +2053,6 @@ body.memory-modal-active {
 
     box-shadow: 0 8px 30px rgba(190, 100, 130, 0.12);
     backdrop-filter: blur(12px);
-}
 }
 
 .music-player:hover {
@@ -3482,3 +3480,302 @@ body.memory-modal-active {
     }
 }
 
+
+/* =========================================
+   RESPONSIVE IMPROVEMENTS
+   Covers gaps across all breakpoints
+========================================= */
+
+/* --- Locked Page (Countdown Screen) --- */
+
+@media (max-width: 600px) {
+    .locked-content {
+        padding: 30px 18px 70px;
+    }
+
+    .locked-title {
+        font-size: clamp(2rem, 10vw, 3.2rem);
+    }
+
+    .locked-description {
+        font-size: 0.82rem;
+    }
+
+    .locked-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .locked-footer {
+        font-size: 1.2rem;
+    }
+}
+
+/* --- Welcome Section --- */
+
+@media (max-width: 600px) {
+    .welcome-title {
+        font-size: clamp(2rem, 9vw, 3.5rem);
+    }
+
+    .welcome-note,
+    .welcome-description {
+        font-size: 0.85rem;
+        line-height: 1.8;
+    }
+
+    .welcome-continue {
+        min-height: 46px;
+        font-size: 0.8rem;
+        padding: 0 22px;
+    }
+
+    .letter-teaser {
+        padding: 24px 18px;
+    }
+}
+
+/* --- Opening Photos (Polaroid) --- */
+
+@media (max-width: 400px) {
+    .opening-photos {
+        gap: 12px;
+    }
+
+    .polaroid-card {
+        width: min(44%, 155px);
+        padding: 6px 6px 11px;
+    }
+
+    .polaroid-card figcaption {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- Love Letter / Envelope --- */
+
+@media (max-width: 360px) {
+    .envelope-scene {
+        height: 250px;
+    }
+
+    .envelope {
+        width: 95%;
+        height: 185px;
+    }
+
+    .envelope-flap {
+        height: 95px;
+    }
+
+    .envelope-seal {
+        top: 76px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .letter-paper-content {
+        padding: 16px 14px;
+        font-size: 0.72rem;
+    }
+}
+
+/* --- Tablet: Memories Grid --- */
+
+@media (min-width: 521px) and (max-width: 800px) {
+    .memories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 20px;
+    }
+
+    .scrapbook-intro {
+        width: min(500px, 90%);
+    }
+}
+
+/* --- Favorite Summary on tablet --- */
+
+@media (max-width: 600px) {
+    .favorite-summary {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .favorites-filter {
+        gap: 8px;
+    }
+
+    .memory-filter-button {
+        font-size: 0.78rem;
+        padding: 8px 14px;
+    }
+}
+
+/* --- Memory Timeline on small screens --- */
+
+@media (max-width: 600px) {
+    .memory-timeline-section {
+        margin-top: 65px;
+        padding: 0 4px;
+    }
+
+    .timeline-card {
+        padding: 15px;
+    }
+
+    .timeline-card h3 {
+        font-size: 1rem;
+    }
+
+    .timeline-card p {
+        font-size: 0.82rem;
+    }
+}
+
+/* --- Birthday Section --- */
+
+@media (max-width: 400px) {
+    .birthday-section {
+        padding: 70px 14px;
+    }
+
+    .birthday-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .birthday-cake-wrapper {
+        margin: 50px auto 35px;
+    }
+
+    .birthday-cake {
+        transform: scale(0.78);
+        transform-origin: center top;
+    }
+
+    .birthday-wish {
+        font-size: 1.2rem;
+    }
+
+    .birthday-wish-button {
+        padding: 12px 22px;
+        font-size: 0.82rem;
+    }
+
+    .birthday-final-message {
+        padding: 20px 14px;
+    }
+
+    .birthday-final-message h3 {
+        font-size: 1.1rem;
+    }
+
+    .birthday-final-message p {
+        font-size: 0.8rem;
+    }
+}
+
+/* --- Final Surprise Section --- */
+
+@media (max-width: 400px) {
+    .final-surprise-section {
+        padding: 70px 14px 55px;
+    }
+
+    .final-surprise-title {
+        font-size: clamp(1.9rem, 9vw, 3rem);
+    }
+
+    .final-surprise-description {
+        font-size: 0.85rem;
+    }
+
+    .gift-box-wrapper {
+        min-height: 210px;
+    }
+
+    .gift-box {
+        transform: scale(0.78);
+        transform-origin: center;
+    }
+
+    .final-love-message {
+        padding: 22px 14px;
+    }
+
+    .final-message-text {
+        font-size: 0.82rem;
+    }
+
+    .gift-open-button,
+    .gift-replay-button {
+        padding: 12px 22px;
+        font-size: 0.82rem;
+    }
+
+    .final-surprise-footer {
+        font-size: 1.1rem;
+    }
+}
+
+/* --- Lightbox on very small screens --- */
+
+@media (max-width: 360px) {
+    .memory-lightbox {
+        padding: 6px;
+        gap: 3px;
+    }
+
+    .lightbox-nav {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .lightbox-content {
+        width: calc(100% - 60px);
+    }
+
+    .lightbox-content img {
+        max-height: 55vh;
+    }
+
+    .lightbox-caption h3 {
+        font-size: 1.1rem;
+    }
+
+    .lightbox-caption p {
+        font-size: 0.75rem;
+    }
+}
+
+/* --- Music Player: safe area on notched devices --- */
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    @media (max-width: 600px) {
+        .music-player {
+            top: max(10px, env(safe-area-inset-top));
+            right: max(10px, env(safe-area-inset-right));
+        }
+    }
+}
+
+/* --- Prevent horizontal overflow globally --- */
+
+html, body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
