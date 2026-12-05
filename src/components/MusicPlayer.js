@@ -1,5 +1,5 @@
 
-const MUSIC_PATH = `${import.meta.env.BASE_URL}public/audio/romantic-music.mp3`;
+const MUSIC_PATH = `${import.meta.env.BASE_URL}audio/romantic-music.mp3`;
 
 const DEFAULT_VOLUME = 0.7;
 const VOLUME_KEY = "our-memories-music-volume-v1";
