@@ -2033,9 +2033,9 @@ body.memory-modal-active {
 .music-player {
     position: fixed;
     top: 20px;
-    right: 20px;
+    left: 20px;
+    right: auto;
     bottom: auto;
-    left: auto;
     z-index: 1000;
 
     width: 280px;
@@ -2627,9 +2627,9 @@ body.memory-modal-active {
     /* Collapsed state: hanya tampil tombol play + ikon kecil */
     .music-player {
         top: 12px;
-        right: 12px;
+        left: 12px;
+        right: auto;
         bottom: auto;
-        left: auto;
 
         /* Ukuran pill kecil */
         width: auto;
@@ -3974,8 +3974,9 @@ section,
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
     @media (max-width: 600px) {
         .music-player {
-            top: max(10px, env(safe-area-inset-top));
-            right: max(10px, env(safe-area-inset-right));
+            top: max(12px, env(safe-area-inset-top));
+            left: max(12px, env(safe-area-inset-left));
+            right: auto;
         }
     }
 }
