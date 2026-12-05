@@ -120,13 +120,21 @@ export function initializeBirthdayCelebration() {
 
         celebrated = true;
 
-        document
-            .querySelectorAll(".candle-flame")
-            .forEach((flame) => {
-                flame.classList.add("flame-extinguished");
-            });
+        // Padamkan lilin satu per satu berurutan seperti ditiup
+        const flames = document.querySelectorAll(".candle-flame");
 
-        message.hidden = false;
+        flames.forEach((flame, index) => {
+            setTimeout(() => {
+                flame.classList.add("flame-extinguished");
+            }, index * 180);
+        });
+
+        // Tampilkan pesan setelah semua lilin padam
+        const allExtinguishedDelay = flames.length * 180 + 400;
+
+        setTimeout(() => {
+            message.hidden = false;
+        }, allExtinguishedDelay);
 
         button.textContent = "Wish Made ♡";
         button.disabled = true;

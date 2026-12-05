@@ -1,4 +1,4 @@
-
+﻿
 /* Main layout */
 
 .page-shell {
@@ -165,6 +165,7 @@
     pointer-events: none;
 }
 
+/* Original glow positions - ditimpa oleh CORE OVERFLOW FIX di bawah */
 .glow-left {
     top: 20%;
     left: -150px;
@@ -2265,6 +2266,7 @@ body.memory-modal-active {
     width: 210px;
     height: 190px;
     margin: auto;
+    overflow: visible;
 }
 
 .cake-candles {
@@ -2277,12 +2279,14 @@ body.memory-modal-active {
 
     transform: translateX(-50%);
     z-index: 3;
+    overflow: visible;
 }
 
 .candle {
     position: relative;
     width: 10px;
     height: 44px;
+    overflow: visible;
 
     border-radius: 4px;
     background: repeating-linear-gradient(
@@ -2296,27 +2300,73 @@ body.memory-modal-active {
 
 .candle-flame {
     position: absolute;
-    top: -22px;
+    top: -38px;
     left: 50%;
 
-    width: 13px;
-    height: 21px;
+    width: 12px;
+    height: 32px;
 
-    border-radius: 50% 50% 45% 45%;
-    background: #FFB84D;
+    border-radius: 50% 50% 20% 20% / 55% 55% 45% 45%;
 
-    box-shadow: 0 0 18px rgba(255, 184, 77, 0.7);
+    background: linear-gradient(to bottom, #fff8c0 0%, #ffe44d 20%, #ffaa00 55%, #ff6600 85%, rgba(255,50,0,0.5) 100%);
+
+    box-shadow: 0 0 4px 2px rgba(255,240,100,1), 0 0 10px 5px rgba(255,180,30,0.85), 0 0 20px 8px rgba(255,120,0,0.55), 0 0 35px 12px rgba(255,70,0,0.25);
 
     transform: translateX(-50%);
-    animation: candleFlicker 0.8s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
 
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    animation: flameShape 0.5s ease-in-out infinite alternate, flameBright 1.1s ease-in-out infinite alternate;
+
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.candle-flame::before {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 230, 0.95);
+    z-index: 2;
+}
+
+.candle-flame::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 160, 20, 0.3);
+    z-index: -1;
 }
 
 .flame-extinguished {
-    opacity: 0;
-    transform: translate(-50%, 12px) scale(0);
-    animation: none;
+    opacity: 0 !important;
+    transform: translate(-50%, -10px) scaleX(0.3) scaleY(0.05) !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: opacity 0.4s ease, transform 0.5s ease, box-shadow 0.3s ease !important;
+}
+
+@keyframes flameShape {
+    0%   { transform: translateX(-51%) scaleX(1)    scaleY(1)    skewX(-3deg); }
+    30%  { transform: translateX(-49%) scaleX(0.88) scaleY(1.07) skewX(4deg);  }
+    60%  { transform: translateX(-51%) scaleX(1.1)  scaleY(0.94) skewX(-2deg); }
+    100% { transform: translateX(-50%) scaleX(0.95) scaleY(1.04) skewX(2deg);  }
+}
+
+@keyframes flameBright {
+    0%   { box-shadow: 0 0 4px 2px rgba(255,240,100,1), 0 0 10px 5px rgba(255,180,30,0.85), 0 0 20px 8px rgba(255,120,0,0.55), 0 0 35px 12px rgba(255,70,0,0.25); }
+    40%  { box-shadow: 0 0 3px 1px rgba(255,250,120,0.9), 0 0 8px 4px rgba(255,200,50,0.75), 0 0 15px 6px rgba(255,140,10,0.45), 0 0 28px 10px rgba(255,80,0,0.18); }
+    70%  { box-shadow: 0 0 5px 3px rgba(255,230,80,1), 0 0 13px 6px rgba(255,165,20,0.9), 0 0 25px 10px rgba(255,100,0,0.6), 0 0 42px 14px rgba(255,60,0,0.28); }
+    100% { box-shadow: 0 0 4px 2px rgba(255,245,110,0.95), 0 0 11px 5px rgba(255,175,25,0.82), 0 0 22px 9px rgba(255,110,0,0.52), 0 0 38px 13px rgba(255,65,0,0.22); }
 }
 
 .cake-top {
@@ -2535,14 +2585,10 @@ body.memory-modal-active {
 
 /* ANIMATIONS */
 
+/* candleFlicker digantikan oleh flameShape + flameBright di atas */
 @keyframes candleFlicker {
-    from {
-        transform: translateX(-50%) scale(1);
-    }
-
-    to {
-        transform: translateX(-50%) scale(0.85);
-    }
+    from { transform: translateX(-50%) scale(1); }
+    to   { transform: translateX(-50%) scale(0.9); }
 }
 
 @keyframes birthdayFloat {
@@ -2643,7 +2689,7 @@ body.memory-modal-active {
         border-radius: 50px;
     }
 
-    /* Sembunyikan teks & volume di mobile — hanya icon + play button */
+    /* Sembunyikan teks & volume di mobile - hanya icon + play button */
     .music-player-text,
     .music-volume-control {
         display: none;
@@ -3198,7 +3244,7 @@ section {
 .memories-section {
     width: min(1100px, calc(100% - 32px));
     margin-inline: auto;
-    overflow: visible;
+    overflow: hidden;
 }
 
 .memories-container {
@@ -3462,80 +3508,112 @@ body.memory-modal-active {
    Mencegah horizontal scroll di semua layar
 ========================================= */
 
+/* 1. Root - tidak boleh ada overflow horizontal sama sekali */
 html,
 body {
     width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
+    min-width: 0;
 }
 
-/* Semua container utama tidak boleh keluar viewport */
+/* 2. Semua container utama */
 #app,
 .main-page,
-.locked-page {
+.locked-page,
+main {
     width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
-/* Elemen dekorasi yang pakai left/right negatif
-   harus dibatasi agar tidak bikin horizontal scroll */
+/* 3. Glow dekorasi - geser pakai translate agar tidak keluar viewport */
 .decorative-glow {
-    max-width: 280px;
-    overflow: hidden;
+    position: absolute;
+    width: min(220px, 60vw);
+    max-width: 220px;
+    pointer-events: none;
 }
 
 .glow-left {
-    left: -100px;
+    left: 0;
 }
 
 .glow-right {
-    right: -100px;
+    right: 0;
 }
 
-/* Floating hearts jangan sampai keluar viewport */
-.floating-heart {
-    max-width: 2rem;
+/* 4. Floating hearts - pastikan tidak keluar ke kanan */
+.heart-two {
+    right: 10%;
 }
 
-/* Semua section dan wrapper wajib tidak overflow */
+.heart-three {
+    right: 18%;
+}
+
+/* 5. Semua section tidak boleh overflow horizontal */
 section,
 .welcome-section,
 .love-letter-section,
 .memories-section,
 .birthday-section,
 .final-surprise-section,
-.locked-content {
+.locked-content,
+.locked-page {
     max-width: 100vw;
     overflow-x: hidden;
 }
 
-/* Birthday section: hearts background terkadang keluar viewport */
-.birthday-background-hearts {
-    max-width: 100%;
+/* 6. Opening photos - parent overflow hidden agar rotate polaroid tidak bocor */
+.welcome-section {
     overflow: hidden;
 }
 
-/* Confetti jangan keluar viewport secara horizontal */
+.opening-photos {
+    overflow: hidden;
+}
+
+/* 7. Birthday */
+/* Birthday section */
+.birthday-background-hearts,
 .birthday-confetti {
     max-width: 100%;
     overflow: hidden;
 }
 
-/* Final surprise hearts */
-.final-surprise-hearts {
+/* cake-wrapper: overflow visible agar api lilin tidak terpotong */
+.birthday-cake-wrapper {
     max-width: 100%;
+    overflow: visible;
+}
+
+/* 8. Final surprise */
+.final-surprise-hearts,
+.final-surprise-section,
+.gift-box-wrapper {
     overflow: hidden;
 }
 
-/* Scrapbook intro pakai rotate — tambahkan batas agar tidak overflow */
-.scrapbook-intro {
-    max-width: calc(100vw - 40px);
+/* 9. Memories section wajib overflow hidden agar rotate card tidak bocor */
+.memories-section {
     overflow: hidden;
+}
+
+/* 10. Love letter */
+.love-letter-section {
+    overflow: hidden;
+}
+
+/* 11. Semua image tidak boleh overflow */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 /* =========================================
-   MODAL FIX — tidak merembes di mobile
+   MODAL FIX - tidak merembes di mobile
 ========================================= */
 
 /* Modal di-append ke body, pastikan full viewport dan tidak overflow */
@@ -3568,7 +3646,7 @@ section,
     backdrop-filter: blur(5px);
 }
 
-/* Modal konten — responsif di semua ukuran layar */
+/* Modal konten - responsif di semua ukuran layar */
 .memory-modal-content {
     position: relative;
     z-index: 1;
