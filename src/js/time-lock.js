@@ -7,10 +7,10 @@
  * Equivalent UTC: 5 Desember 2026, 17:00
  */
 
-export const UNLOCK_AT = Date.now() - 1000;
-//**export const UNLOCK_AT = Date.parse(
-  /*  "2026-12-05T17:00:00.000Z"
-);*/
+//export const UNLOCK_AT = Date.now() - 1000;
+export const UNLOCK_AT = Date.parse(
+  "2026-12-05T17:00:00.000Z"
+);
 
 export function isUnlocked() {
     return Date.now() >= UNLOCK_AT;
