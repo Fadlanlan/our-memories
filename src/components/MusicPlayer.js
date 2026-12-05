@@ -261,5 +261,34 @@ export function initializeMusicPlayer() {
 
     });
 
+    /* MOBILE EXPAND / COLLAPSE */
+
+    const player = document.getElementById("music-player");
+
+    function isMobile() {
+        return window.matchMedia("(max-width: 600px)").matches;
+    }
+
+    // Klik pada ikon musik (bukan tombol play) untuk expand/collapse
+    const playerIcon = player.querySelector(".music-player-icon");
+
+    if (playerIcon) {
+        playerIcon.style.cursor = "pointer";
+        playerIcon.setAttribute("title", "Buka / tutup player");
+
+        playerIcon.addEventListener("click", () => {
+            if (!isMobile()) return;
+            player.classList.toggle("is-expanded");
+        });
+    }
+
+    // Tutup otomatis saat klik di luar player (mobile)
+    document.addEventListener("click", (e) => {
+        if (!isMobile()) return;
+        if (!player.contains(e.target)) {
+            player.classList.remove("is-expanded");
+        }
+    });
+
     console.log("Music Player initialized.");
 }
