@@ -363,6 +363,8 @@ export function initializeMemoriesGallery() {
 
     const modalFavorite = section.querySelector("#memory-modal-favorite");
     const modalFavoriteText = section.querySelector("#memory-modal-favorite-text");
+    // Pindahkan modal ke body agar tidak terpotong oleh container galeri.
+document.body.appendChild(modal);
 
     let favorites = getFavorites();
     let currentFilter = "all";
