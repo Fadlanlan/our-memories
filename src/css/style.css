@@ -1,0 +1,95 @@
+
+@import "tailwindcss";
+@import "./components.css";
+
+@theme {
+    --color-soft-pink: #F8DCE7;
+    --color-rose: #EFB7CA;
+    --color-cream: #FFF7F2;
+    --color-rose-gold: #B76E79;
+    --color-deep-cocoa: #45343D;
+    --color-dusty-mauve: #9B7C86;
+
+    --font-heading: "Playfair Display", serif;
+    --font-body: "Poppins", sans-serif;
+    --font-script: "Dancing Script", cursive;
+}
+
+:root {
+    font-family: var(--font-body);
+    color: var(--color-deep-cocoa);
+    background: var(--color-cream);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--color-rose);
+    color: var(--color-deep-cocoa);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-rose-gold);
+    outline-offset: 4px;
+}
+
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-script {
+    font-family: var(--font-script);
+}
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
