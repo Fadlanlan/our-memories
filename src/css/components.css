@@ -3428,3 +3428,85 @@ body.memory-modal-active {
         transition: none;
     }
 }
+/* =========================================
+   GLOBAL MOBILE OVERFLOW FIX
+========================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+#app,
+.page-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+main,
+section,
+.memories-section,
+.memories-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .memories-section {
+        width: calc(100% - 24px);
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+
+    .memories-container {
+        width: 100%;
+    }
+
+    .memories-grid {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .memory-card,
+    .memory-photo-frame {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .memory-photo-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .memory-photo-button img {
+        width: 100%;
+    }
+
+    .memory-modal-content {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .memories-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
